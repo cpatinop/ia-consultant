@@ -72,6 +72,11 @@ figcaption b{display:block;font-size:18px}
 .plan li{padding:10px 0;border-top:1px solid #121a4d33}
 .plan .btn{margin-top:auto}
 
+.pagar{background:#fff;color:var(--noche);margin-bottom:10px}
+.plan .pagar{margin-top:auto}.plan .pagar+.btn{margin-top:0}
+.tienda{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between;margin-top:20px;padding:28px;border-radius:18px;background:var(--sol)}
+.tienda div{flex:1 1 420px}.tienda p{margin-top:8px}
+
 /* Cuenta */
 .cuenta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
 .caja{background:#fff;color:var(--noche);border-radius:18px;padding:28px}
@@ -192,6 +197,7 @@ footer small{display:block;margin-top:44px;font-size:15px;color:#c5cdf8}
  <h2>Cómprala una vez o págala mes a mes</h2>
  <p class="intro">Precios en pesos colombianos. El dominio (tunegocio.com) se cobra aparte.</p>
  <div class="planes" id="pl-lista"></div>
+ <article class="tienda"><div><h3>Tienda online</h3><p>¿Vendes productos? Montamos tu tienda en Shopify con catálogo, carrito y pagos en línea. Tú pagas la suscripción directamente a Shopify y a nosotros el montaje, que cotizamos según tu catálogo.</p></div><a class="btn osc" data-msg="Hola, IA Consultant. Quiero cotizar una tienda online en Shopify. Mi negocio se llama: " href="https://wa.me/573108653650"><svg aria-hidden="true"><use href="#wa"/></svg>Cotizar mi tienda</a></article>
  <noscript><p>Pide los precios por WhatsApp al 310 865 3650.</p></noscript>
 </section>
 
@@ -235,14 +241,16 @@ footer small{display:block;margin-top:44px;font-size:15px;color:#c5cdf8}
 const WHATSAPP = '573108653650';
 const MESES_MINIMO = 3;      // permanencia de las mensualidades
 const MESES_DESCUENTO = 3;   // meses en que lo pagado se descuenta de la compra
+/* pago: pega entre las comillas el enlace de Wompi, Bold o Mercado Pago.
+   Mientras esté vacío, el plan solo muestra el botón de WhatsApp. */
 const COMPRA = {
   nombre: 'Compra única', precio: 690000, detalle: 'Un solo pago, sin mensualidades',
   incluye: ['Página publicada con tus datos y fotos', 'El código fuente completo es tuyo', 'Botón directo a tu WhatsApp', 'Diseño para celular y computador'],
-  boton: 'Comprar mi página'
+  boton: 'Comprar mi página', pago: ''
 };
 const MENSUALES = [
-  { nombre: 'Básico', precio: 69000, incluye: ['Tu página en línea', 'Botón directo a tu WhatsApp', 'Un cambio al mes'], boton: 'Empezar con Básico' },
-  { nombre: 'Plus', precio: 119000, incluye: ['Todo lo del plan Básico', 'Cambios cada semana', 'Ayuda con tu ficha de Google'], boton: 'Empezar con Plus' }
+  { nombre: 'Básico', precio: 69000, incluye: ['Tu página en línea', 'Botón directo a tu WhatsApp', 'Un cambio al mes'], boton: 'Empezar con Básico', pago: '' },
+  { nombre: 'Plus', precio: 119000, incluye: ['Todo lo del plan Básico', 'Cambios cada semana', 'Ayuda con tu ficha de Google'], boton: 'Empezar con Plus', pago: '' }
 ];
 /* ====== FIN DE LO QUE SE CAMBIA ====== */
 {
@@ -250,7 +258,7 @@ const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s)
 const cop = n => '$' + String(n).replace(/\B(?=(\d{3})+$)/g, '.');
 const wa = m => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
 const ico = '<svg aria-hidden="true"><use href="#wa"/></svg>';
-const plan = (p, top) => `<article class="plan${top ? ' top' : ''}"><h3>${p.nombre}</h3><div class="precio">${cop(p.precio)}</div><p>${top ? p.detalle : `al mes, mínimo ${MESES_MINIMO} meses`}</p><ul>${p.incluye.map(i => `<li>${i}</li>`).join('')}</ul><a class="btn osc" data-msg="${top
+const plan = (p, top) => `<article class="plan${top ? ' top' : ''}"><h3>${p.nombre}</h3><div class="precio">${cop(p.precio)}</div><p>${top ? p.detalle : `al mes, mínimo ${MESES_MINIMO} meses`}</p><ul>${p.incluye.map(i => `<li>${i}</li>`).join('')}</ul>${p.pago ? `<a class="btn pagar" href="${p.pago}" target="_blank" rel="noopener">Pagar ${cop(p.precio)}</a>` : ''}<a class="btn osc" data-msg="${top
   ? `Hola, IA Consultant. Quiero comprar mi página web con el código fuente, en un solo pago de ${cop(p.precio)}. Mi negocio se llama: `
   : `Hola, IA Consultant. Quiero empezar con el plan ${p.nombre} de ${cop(p.precio)} al mes. Mi negocio se llama: `}">${ico}${p.boton}</a></article>`;
 $('#pl-lista').innerHTML = plan(COMPRA, true) + MENSUALES.map(p => plan(p)).join('');
