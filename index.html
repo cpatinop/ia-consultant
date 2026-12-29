@@ -80,19 +80,12 @@ figcaption b{display:block;font-size:18px}
 /* Cuenta */
 .cuenta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
 .caja{background:#fff;color:var(--noche);border-radius:18px;padding:28px}
-fieldset{border:0;padding:0;margin:0 0 20px}
-legend{font-weight:700;padding:0;margin-bottom:8px}
-.op{display:flex;gap:8px}
-.op label{flex:1;position:relative}
-.op input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.op span{display:grid;place-items:center;min-height:48px;border-radius:10px;background:var(--cielo);font-weight:600;text-align:center}
-.op input:checked+span{background:var(--azul);color:#fff}
-.op input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
-.barra{display:flex;height:22px;border-radius:7px;overflow:hidden;background:var(--coral)}
-.barra i{background:var(--sol);transition:width .25s}
-.res{display:flex;justify-content:space-between;gap:16px;margin-top:14px}
-.res b{display:block;font:800 28px/1.1 Gabarito,sans-serif;white-space:nowrap}
-.res div:last-child{text-align:right}
+.fila+.fila{margin-top:22px;padding-top:20px;border-top:1px solid #121a4d22}
+.fila>div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:8px}
+.fila strong{font:800 28px/1.1 Gabarito,sans-serif;white-space:nowrap}
+.fila p{margin-top:6px;font-size:15px}
+.barra{height:16px;border-radius:5px;overflow:hidden;background:var(--cielo)}
+.barra i{display:block;height:100%;background:var(--azul)}.barra .u{background:var(--coral)}
 
 /* Preguntas */
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:48px}
@@ -198,21 +191,17 @@ footer small{display:block;margin-top:44px;font-size:15px;color:#c5cdf8}
  <p class="intro">Precios en pesos colombianos. El dominio (tunegocio.com) se cobra aparte.</p>
  <div class="planes" id="pl-lista"></div>
  <article class="tienda"><div><h3>Tienda online</h3><p>¿Vendes productos? Montamos tu tienda en Shopify con catálogo, carrito y pagos en línea. Tú pagas la suscripción directamente a Shopify y a nosotros el montaje, que cotizamos según tu catálogo.</p></div><a class="btn osc" data-msg="Hola, IA Consultant. Quiero cotizar una tienda online en Shopify. Mi negocio se llama: " href="https://wa.me/573108653650"><svg aria-hidden="true"><use href="#wa"/></svg>Cotizar mi tienda</a></article>
+ <p class="nota">En las mensualidades, los cambios que no sean básicos están sujetos a validación. En el pago único, las animaciones y otros cambios cuestan <span data-hora></span> por hora de desarrollo, según la modificación.</p>
  <noscript><p>Pide los precios por WhatsApp al 310 865 3650.</p></noscript>
 </section>
 
 <section class="b azul">
  <div class="cuenta">
   <div>
-   <h2>Lo que ya pagaste se descuenta</h2>
-   <p class="intro">¿Empezaste con una mensualidad y quieres quedarte con la página? Si la compras durante los primeros <span data-gancho></span> meses, solo pagas la diferencia.</p>
+   <h2>Compara cuánto pagas en total</h2>
+   <p class="intro">Con el pago único te quedas con la página y el código. Con la mensualidad pagas menos para empezar, y nosotros nos encargamos del mantenimiento y los cambios.</p>
   </div>
-  <div class="caja">
-   <fieldset><legend>Tu plan</legend><div class="op" id="op-plan"></div></fieldset>
-   <fieldset><legend>Meses que has pagado</legend><div class="op" id="op-mes"></div></fieldset>
-   <div class="barra" aria-hidden="true"><i id="bar"></i></div>
-   <div class="res" aria-live="polite"><div>Ya pagaste<b id="r1"></b></div><div>Te falta<b id="r2"></b></div></div>
-  </div>
+  <div class="caja" id="tot"></div>
  </div>
 </section>
 
@@ -221,7 +210,8 @@ footer small{display:block;margin-top:44px;font-size:15px;color:#c5cdf8}
   <h2>Antes de decidir</h2>
   <div>
    <details open><summary>¿Qué recibo si compro el código?</summary><p>Los archivos completos de tu página, además de la página publicada. Son tuyos: puedes cambiarlos, pasarlos a otro proveedor o entregárselos a otro programador, sin pagarnos mensualidad.</p></details>
-   <details><summary>¿Qué pasa si dejo la mensualidad?</summary><p>El mínimo son <span data-min></span> meses. Después puedes cancelar cuando quieras. La página sale de internet y el código sigue siendo de IA Consultant, a menos que la compres.</p></details>
+   <details><summary>¿Qué pasa cuando termina mi plan mensual?</summary><p>Puedes renovarlo o comprar la página. Si no continúas, la página sale de internet y el código sigue siendo de IA Consultant.</p></details>
+   <details><summary>¿Qué cambios están incluidos?</summary><p>El pago único incluye 3 modificaciones de color, tipo de letra o imágenes. Las mensualidades incluyen 2 cambios básicos cada mes, con animaciones. Para algo más grande, te decimos el valor antes de hacerlo.</p></details>
    <details><summary>¿Qué es el dominio y cuánto cuesta?</summary><p>Es la dirección de tu página, como tunegocio.com. Se paga cada año a la empresa que lo registra y el valor depende del nombre. Te decimos cuánto cuesta antes de que decidas.</p></details>
    <details><summary>¿Qué necesito tener listo?</summary><p>El nombre, los servicios, el horario, la dirección, un número de WhatsApp y fotos de tu negocio. Las del celular sirven si tienen buena luz.</p></details>
   </div>
@@ -239,18 +229,18 @@ footer small{display:block;margin-top:44px;font-size:15px;color:#c5cdf8}
 <script>
 /* ====== CAMBIA AQUÍ TUS PRECIOS, PLANES Y NÚMERO ====== */
 const WHATSAPP = '573108653650';
-const MESES_MINIMO = 3;      // permanencia de las mensualidades
-const MESES_DESCUENTO = 3;   // meses en que lo pagado se descuenta de la compra
+const HORA_DESARROLLO = 155000;  // animaciones y extras del pago único
 /* pago: pega entre las comillas el enlace de Wompi, Bold o Mercado Pago.
    Mientras esté vacío, el plan solo muestra el botón de WhatsApp. */
 const COMPRA = {
-  nombre: 'Compra única', precio: 690000, detalle: 'Un solo pago, sin mensualidades',
-  incluye: ['Página publicada con tus datos y fotos', 'El código fuente completo es tuyo', 'Botón directo a tu WhatsApp', 'Diseño para celular y computador'],
+  nombre: 'Pago único', precio: 690000, detalle: 'La página es tuya, sin mensualidades',
+  incluye: ['Tu página publicada', 'El código fuente completo', '3 modificaciones: color, tipo de letra e imágenes', 'Botón directo a tu WhatsApp'],
   boton: 'Comprar mi página', pago: ''
 };
+const INCLUYE_MENSUAL = ['Tu página en línea', 'Mantenimiento de la página', 'Asesoría para tus cambios', '2 cambios básicos al mes, con animaciones'];
 const MENSUALES = [
-  { nombre: 'Básico', precio: 69000, incluye: ['Tu página en línea', 'Botón directo a tu WhatsApp', 'Un cambio al mes'], boton: 'Empezar con Básico', pago: '' },
-  { nombre: 'Plus', precio: 119000, incluye: ['Todo lo del plan Básico', 'Cambios cada semana', 'Ayuda con tu ficha de Google'], boton: 'Empezar con Plus', pago: '' }
+  { nombre: 'Plan de 3 meses', meses: 3, precio: 200000, incluye: INCLUYE_MENSUAL, boton: 'Empezar por 3 meses', pago: '' },
+  { nombre: 'Plan de 6 meses', meses: 6, precio: 119000, incluye: INCLUYE_MENSUAL, boton: 'Empezar por 6 meses', pago: '' }
 ];
 /* ====== FIN DE LO QUE SE CAMBIA ====== */
 {
@@ -258,23 +248,15 @@ const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s)
 const cop = n => '$' + String(n).replace(/\B(?=(\d{3})+$)/g, '.');
 const wa = m => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
 const ico = '<svg aria-hidden="true"><use href="#wa"/></svg>';
-const plan = (p, top) => `<article class="plan${top ? ' top' : ''}"><h3>${p.nombre}</h3><div class="precio">${cop(p.precio)}</div><p>${top ? p.detalle : `al mes, mínimo ${MESES_MINIMO} meses`}</p><ul>${p.incluye.map(i => `<li>${i}</li>`).join('')}</ul>${p.pago ? `<a class="btn pagar" href="${p.pago}" target="_blank" rel="noopener">Pagar ${cop(p.precio)}</a>` : ''}<a class="btn osc" data-msg="${top
+const plan = (p, top) => `<article class="plan${top ? ' top' : ''}"><h3>${p.nombre}</h3><div class="precio">${cop(p.precio)}</div><p>${top ? p.detalle : `al mes, por ${p.meses} meses`}</p><ul>${p.incluye.map(i => `<li>${i}</li>`).join('')}</ul>${p.pago ? `<a class="btn pagar" href="${p.pago}" target="_blank" rel="noopener">Pagar ${cop(p.precio)}</a>` : ''}<a class="btn osc" data-msg="${top
   ? `Hola, IA Consultant. Quiero comprar mi página web con el código fuente, en un solo pago de ${cop(p.precio)}. Mi negocio se llama: `
-  : `Hola, IA Consultant. Quiero empezar con el plan ${p.nombre} de ${cop(p.precio)} al mes. Mi negocio se llama: `}">${ico}${p.boton}</a></article>`;
+  : `Hola, IA Consultant. Quiero empezar con el ${p.nombre.toLowerCase()}, de ${cop(p.precio)} al mes. Mi negocio se llama: `}">${ico}${p.boton}</a></article>`;
 $('#pl-lista').innerHTML = plan(COMPRA, true) + MENSUALES.map(p => plan(p)).join('');
 $$('[data-msg]').forEach(a => { a.href = wa(a.dataset.msg); a.target = '_blank'; a.rel = 'noopener'; });
-$$('[data-min]').forEach(e => e.textContent = MESES_MINIMO);
-$$('[data-gancho]').forEach(e => e.textContent = MESES_DESCUENTO);
-
-const op = (n, v, t, c) => `<label><input type="radio" name="${n}" id="${n}-${v}" value="${v}"${c ? ' checked' : ''}><span>${t}</span></label>`;
-$('#op-plan').innerHTML = MENSUALES.map((p, i) => op('plan', i, p.nombre, !i)).join('');
-$('#op-mes').innerHTML = Array.from({ length: MESES_DESCUENTO }, (_, i) => op('mes', i + 1, i + 1, i + 1 === MESES_DESCUENTO)).join('');
-const calc = () => {
-  const y = Math.min(COMPRA.precio, MENSUALES[$('[name=plan]:checked').value].precio * $('[name=mes]:checked').value);
-  $('#r1').textContent = cop(y); $('#r2').textContent = cop(COMPRA.precio - y);
-  $('#bar').style.width = y / COMPRA.precio * 100 + '%';
-};
-$('.caja').addEventListener('change', calc); calc();
+$$('[data-hora]').forEach(e => e.textContent = cop(HORA_DESARROLLO));
+const tot = [...MENSUALES.map(p => [p.nombre, p.precio * p.meses, `${p.meses} pagos de ${cop(p.precio)}`]), [COMPRA.nombre, COMPRA.precio, 'Un pago, y te quedas con el código', 1]];
+const max = Math.max(...tot.map(t => t[1]));
+$('#tot').innerHTML = tot.map(t => `<div class="fila"><div><b>${t[0]}</b><strong>${cop(t[1])}</strong></div><div class="barra"><i class="${t[3] ? 'u' : ''}" style="width:${t[1] / max * 100}%"></i></div><p>${t[2]}</p></div>`).join('');
 
 /* Muestras: dibujos de páginas de negocios inventados */
 const T = (x, y, s, f, t, a = '') => `<text x="${x}" y="${y}" font-family="Gabarito,sans-serif" font-weight="800" font-size="${s}" fill="${f}" ${a}>${t}</text>`;
