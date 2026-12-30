@@ -64,6 +64,25 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 .pie p{color:#c9c9c9;padding-right:8px}.pie a{text-align:right;white-space:nowrap;padding-block:10px;margin-block:-10px}
 .ind{display:flex;gap:4px;align-items:center;justify-content:end}.ind i{width:14px;height:2px;background:#666}.ind .on{background:#fff}
 
+/* galería */
+.linea{background:none!important;color:#fff;box-shadow:inset 0 0 0 1px #fff;margin-top:8px!important}.linea:hover{background:#222!important}
+#disenos .col p{color:#c9c9c9}#disenos .col h2{margin-bottom:16px}
+.filtros{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:28px 12px;justify-content:safe center}
+button{font:inherit;color:inherit;cursor:pointer}
+.filtros button{flex:none;min-height:44px;padding:0 16px;border:1px solid #666;background:none;white-space:nowrap}.filtros button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}.filtros small{font-size:13px;margin-left:7px;opacity:.7}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 0}
+.dis{display:flex;flex-direction:column}.dis>a{display:block;overflow:hidden;aspect-ratio:4/5}.dis img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}.dis>a:hover img{transform:scale(1.03)}
+.dat{padding:12px clamp(10px,1.2vw,20px) 0;display:grid;grid-template-columns:1fr auto;gap:2px 12px}.cod{font:14px/1.6 'DM Mono',monospace}.dat .g{color:#b5b5b5}.dat span:nth-child(even){text-align:right}
+.acc{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px clamp(10px,1.2vw,20px) 0;margin-top:auto}.acc .btn{min-height:48px}.acc button{min-width:48px;border:1px solid #888;background:none;font-size:22px;line-height:1}.acc button[aria-pressed=true]{background:#fff;color:#000}
+dialog{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:#000;color:#fff}dialog::backdrop{background:#000}
+.det{display:grid;grid-template-columns:2fr 1fr;height:100%}.ver{overflow:auto;background:#1b1b1b;height:100%;overscroll-behavior:contain}.ver img{display:block;width:100%}.ver.movil{padding:32px 0}.ver.movil img{width:min(390px,82%);margin:auto}
+.ficha{padding:28px clamp(18px,2vw,36px);overflow:auto;display:flex;flex-direction:column;gap:14px}.arr{display:flex;justify-content:space-between;align-items:center}.arr button{min-height:44px;background:none;border:0;text-decoration:underline;text-underline-offset:3px}
+.ficha h2{margin-top:auto}.ficha .btn{width:100%;margin:0!important;border:0}.vista{display:flex}.vista button{flex:1;min-height:44px;background:none;border:1px solid #666}.vista button[aria-pressed=true]{background:#fff;color:#000}
+fieldset{border:0;margin:0;padding:0}legend{padding:0 0 6px;color:#b5b5b5}#det-p label{display:flex;gap:12px;align-items:center;min-height:46px;border-top:1px solid #444;cursor:pointer}#det-p span{margin-left:auto}#det-p input{accent-color:#fff;width:18px;height:18px;margin:0}
+.carro{position:fixed;z-index:8;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100vw - 24px),620px);background:#fff;color:#000;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 16px}.carro[hidden]{display:none}.carro>div{flex:1}.carro b,.carro span{display:block;line-height:1.3}.carro span{font:13px/1.4 'DM Mono',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.carro button{background:none;border:0;min-height:44px;text-decoration:underline;text-underline-offset:3px}.carro .btn{background:#000;color:#fff}
+@media(max-width:1000px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 6px}.det{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.ficha{padding:10px 18px 18px;gap:9px}.ficha h2{margin:0;font-size:24px}.filtros{justify-content:flex-start;padding-inline:24px}#det-t{display:none}#det-p label{min-height:44px}}
+@media(max-width:560px){.dat{grid-template-columns:1fr}.dat span:nth-child(even){text-align:left}.acc .btn{padding:8px 12px}.acc .btn svg{display:none}.ficha legend,.vista{display:none}.ver.movil{padding:0}.ver.movil img{width:100%}.carro #car-x{font-size:14px}}
+
 /* pasos y planes */
 .sec{padding-bottom:clamp(90px,11vw,180px)}
 .sec h2{margin-bottom:28px}
@@ -99,7 +118,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;pa
 <div class="marco" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
 <header class="hero">
- <div class="col top"><a href="#planes">Planes</a><span id="hora">Colombia</span></div>
+ <div class="col top"><span><a href="#disenos">Diseños</a>&nbsp; <a href="#planes">Planes</a></span><span id="hora">Colombia</span></div>
  <video id="vid" muted loop playsinline autoplay poster="img/celular.jpg" width="640" height="1000" aria-label="Un celular gira y muestra las páginas de cuatro diseños de muestra"><source src="img/celular.mp4" type="video/mp4"></video>
  <h1 class="col">IA Consultant hace la página web que a tu negocio le falta.</h1>
 </header>
@@ -110,14 +129,18 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;pa
  <p>Primero te mostramos la tuya. Si no te gusta, no pagas nada.</p>
  <div class="lista" id="resumen"></div>
  <a class="btn" data-msg="Hola, IA Consultant. Quiero ver cómo quedaría la página web de mi negocio." href="https://wa.me/573108653650">Pedir mi página <svg aria-hidden="true"><use href="#wa"/></svg></a>
+ <a class="btn linea" href="#disenos">Ver la galería de diseños <span aria-hidden="true">↓</span></a>
 </section>
 
-<section id="muestras"><div class="col intro2"><h2>Para ferreterías, hoteles y negocios como el tuyo.</h2><p>Estos son diseños de muestra. El tuyo lleva tu nombre, tus fotos y tus precios.</p></div><article class="caso" style="--f:'Anton'"><div class="tira" tabindex="0" role="group" aria-label="Muestra de Ferretería Doble Rosca: tres imágenes"><div class="t"><div class="carta" style="background:#d3321d;color:#fff"><b style="letter-spacing:-.01em;font-size:19cqw">¿Qué necesitas?</b><p><span>Tornillos y fijaciones</span></p><p><span>Herramientas</span></p><p><span>Plomería</span></p><p><span>Electricidad</span></p><p><span>Pinturas</span></p></div></div><div class="t"><div class="foto" style="background-image:url(img/ferreteria.jpg)"><b style="top:3.5cqw;left:6cqw;font-size:15cqw;line-height:1.1;letter-spacing:-.01em;color:#1b1b1d">Doble Rosca</b></div></div><div class="t"><div class="cel" style="background:#1b1b1d"><img src="img/cel-ferreteria.jpg" alt="La página de Ferretería Doble Rosca en un celular" loading="lazy" width="585" height="1266"></div></div></div>
-<div class="col pie"><div>1<span>Ferretería Doble Rosca</span></div><div class="ind" aria-hidden="true"><i></i><i class="on"></i><i></i></div><p>Tu cliente busca por categoría, desde tornillos hasta plomería y electricidad, y te pide la cotización por WhatsApp.</p><a data-msg="Hola, IA Consultant. Quiero una página como la muestra Ferretería Doble Rosca. Mi negocio se llama: " href="https://wa.me/573108653650">Quiero una así</a></div></article><article class="caso" style="--f:'Fraunces'"><div class="tira" tabindex="0" role="group" aria-label="Muestra de Hotel Mirla Azul: tres imágenes"><div class="t"><div class="foto" style="background-image:url(img/hotel-det.jpg)"></div></div><div class="t"><div class="foto" style="background-image:url(img/hotel.jpg);background-position:62% 50%"><b style="top:9cqw;left:7cqw;right:7cqw;font-size:25cqw;line-height:.84">Mirla Azul</b><u>Reservar habitación</u></div></div><div class="t"><div class="cel" style="background:#8b3a2c"><img src="img/cel-hotel.jpg" alt="La página de Hotel Mirla Azul en un celular" loading="lazy" width="585" height="1266"></div></div></div>
-<div class="col pie"><div>2<span>Hotel Mirla Azul</span></div><div class="ind" aria-hidden="true"><i></i><i class="on"></i><i></i></div><p>Tu huésped ve las habitaciones, elige fechas y número de personas, y te pregunta la disponibilidad sin intermediarios.</p><a data-msg="Hola, IA Consultant. Quiero una página como la muestra Hotel Mirla Azul. Mi negocio se llama: " href="https://wa.me/573108653650">Quiero una así</a></div></article><article class="caso" style="--f:'Unbounded'"><div class="tira" tabindex="0" role="group" aria-label="Muestra de Café Nueve Nubes: tres imágenes"><div class="t"><div class="carta" style="background:#e08a3c;color:#1c0d06"><b>Hoy en la barra</b><p><span>Espresso</span><span>$5.000</span></p><p><span>Capuchino</span><span>$8.000</span></p><p><span>Filtrado</span><span>$9.000</span></p><p><span>Pan de yuca</span><span>$4.000</span></p></div></div><div class="t"><div class="foto" style="background-image:url(img/cafe.jpg)"><b style="top:6cqw;left:6cqw;font-size:14.5cqw;line-height:.92;color:#ffd9a8">Nueve<br>Nubes</b></div></div><div class="t"><div class="cel" style="background:#5b2f1d"><img src="img/cel-cafe.jpg" alt="La página de Café Nueve Nubes en un celular" loading="lazy" width="585" height="1266"></div></div></div>
-<div class="col pie"><div>3<span>Café Nueve Nubes</span></div><div class="ind" aria-hidden="true"><i></i><i class="on"></i><i></i></div><p>Tu carta con precios, el horario y cómo llegar, en un solo enlace para compartir.</p><a data-msg="Hola, IA Consultant. Quiero una página como la muestra Café Nueve Nubes. Mi negocio se llama: " href="https://wa.me/573108653650">Quiero una así</a></div></article><article class="caso" style="--f:'Gloock'"><div class="tira" tabindex="0" role="group" aria-label="Muestra de Flores Doña Brisa: tres imágenes"><div class="t"><div class="foto" style="background-image:url(img/flores.jpg);background-size:235%;background-position:48% 22%"></div></div><div class="t"><div class="foto" style="background-image:url(img/flores.jpg);background-position:50% 100%"><b style="bottom:5cqw;left:6cqw;right:6cqw;font-size:21cqw;line-height:.86;color:#6b0f24">Doña Brisa</b></div></div><div class="t"><div class="cel" style="background:#c8321f"><img src="img/cel-flores.jpg" alt="La página de Flores Doña Brisa en un celular" loading="lazy" width="585" height="1266"></div></div></div>
-<div class="col pie"><div>4<span>Flores Doña Brisa</span></div><div class="ind" aria-hidden="true"><i></i><i class="on"></i><i></i></div><p>Un catálogo de ramos con sus precios, y el pedido a domicilio por WhatsApp.</p><a data-msg="Hola, IA Consultant. Quiero una página como la muestra Flores Doña Brisa. Mi negocio se llama: " href="https://wa.me/573108653650">Quiero una así</a></div></article><article class="caso" style="--f:'Familjen Grotesk'"><div class="tira" tabindex="0" role="group" aria-label="Muestra de Dental Siete Lunas: tres imágenes"><div class="t"><div class="carta" style="background:#1f5fe0;color:#fff"><b>Pide tu cita</b><p><span>Lunes a viernes</span><span>8 a 6</span></p><p><span>Sábado</span><span>8 a 1</span></p><p><span>Limpieza</span><span>40 min</span></p><p><span>Ortodoncia</span><span>Valoración</span></p></div></div><div class="t"><div class="foto" style="background-image:url(img/dental.jpg)"><b style="top:44cqw;left:6cqw;font-size:22cqw;line-height:.86;color:#0e2a6b;letter-spacing:-.05em">Siete<br>Lunas</b></div></div><div class="t"><div class="cel" style="background:#a9cdec"><img src="img/cel-dental.jpg" alt="La página de Dental Siete Lunas en un celular" loading="lazy" width="585" height="1266"></div></div></div>
-<div class="col pie"><div>5<span>Dental Siete Lunas</span></div><div class="ind" aria-hidden="true"><i></i><i class="on"></i><i></i></div><p>Tus tratamientos y tu horario, y un botón para que el paciente pida la cita.</p><a data-msg="Hola, IA Consultant. Quiero una página como la muestra Dental Siete Lunas. Mi negocio se llama: " href="https://wa.me/573108653650">Quiero una así</a></div></article></section>
+<section id="muestras"><div class="col intro2"><h2>Para ferreterías, hoteles y negocios como el tuyo.</h2><p>Tus clientes encuentran lo que buscan y te escriben. Estos son diseños de muestra.</p></div><article class="caso" style="--f:'Anton'"><div class="tira" tabindex="0" role="group" aria-label="Muestra de Ferretería Doble Rosca: tres imágenes"><div class="t"><div class="carta" style="background:#d3321d;color:#fff"><b style="letter-spacing:-.01em;font-size:19cqw">¿Qué necesitas?</b><p><span>Tornillos y fijaciones</span></p><p><span>Herramientas</span></p><p><span>Plomería</span></p><p><span>Electricidad</span></p><p><span>Pinturas</span></p></div></div><div class="t"><div class="foto" style="background-image:url(img/ferreteria.jpg)"><b style="top:3.5cqw;left:6cqw;font-size:15cqw;line-height:1.1;letter-spacing:-.01em;color:#1b1b1d">Doble Rosca</b></div></div><div class="t"><div class="cel" style="background:#1b1b1d"><img src="img/cel-ferreteria.jpg" alt="La página de Ferretería Doble Rosca en un celular" loading="lazy" width="585" height="1266"></div></div></div>
+<div class="col pie"><div>1<span>Ferretería Doble Rosca</span></div><div class="ind" aria-hidden="true"><i></i><i class="on"></i><i></i></div><p>Tu cliente busca por categoría, desde tornillos hasta plomería y electricidad, y te pide la cotización por WhatsApp.</p><a href="#FER-01">Ver diseño FER-01</a></div></article><article class="caso" style="--f:'Fraunces'"><div class="tira" tabindex="0" role="group" aria-label="Muestra de Hotel Mirla Azul: tres imágenes"><div class="t"><div class="foto" style="background-image:url(img/hotel-det.jpg)"></div></div><div class="t"><div class="foto" style="background-image:url(img/hotel.jpg);background-position:62% 50%"><b style="top:9cqw;left:7cqw;right:7cqw;font-size:25cqw;line-height:.84">Mirla Azul</b><u>Reservar habitación</u></div></div><div class="t"><div class="cel" style="background:#8b3a2c"><img src="img/cel-hotel.jpg" alt="La página de Hotel Mirla Azul en un celular" loading="lazy" width="585" height="1266"></div></div></div>
+<div class="col pie"><div>2<span>Hotel Mirla Azul</span></div><div class="ind" aria-hidden="true"><i></i><i class="on"></i><i></i></div><p>Tu huésped ve las habitaciones, elige fechas y número de personas, y te pregunta la disponibilidad sin intermediarios.</p><a href="#HOT-01">Ver diseño HOT-01</a></div></article></section>
+
+<section class="sec" id="disenos">
+ <div class="col"><h2>Elige tu diseño.</h2><p>Escoge por sector, abre el que te guste y cómpralo por WhatsApp. Cada diseño tiene un código. Son muestras: el tuyo lleva tu nombre, tus fotos y tus precios.</p></div>
+ <div class="filtros" id="filtros" role="group" aria-label="Sector"></div>
+ <div class="gal" id="gal" aria-live="polite"></div>
+</section>
 
 <section class="col sec">
  <h2>Primero la ves, después decides.</h2>
@@ -150,6 +173,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;pa
 <footer class="col"><span>IA Consultant, Colombia</span><a data-msg="Hola, IA Consultant. Quiero información sobre las páginas web." href="https://wa.me/573108653650">310 865 3650</a></footer>
 <a class="btn fijo no" id="fijo" data-msg="Hola, IA Consultant. Quiero información sobre las páginas web." href="https://wa.me/573108653650"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
 
+<dialog id="det" aria-labelledby="det-n"><div class="det"><div class="ver" id="det-v" tabindex="0" role="group" aria-label="Página completa"><img id="det-i" alt=""></div>
+<div class="ficha"><div class="arr"><span class="cod" id="det-c"></span><button type="button" id="det-x" aria-label="Cerrar">Cerrar</button></div><h2 id="det-n"></h2><p id="det-t"></p>
+<div class="vista" role="group" aria-label="Vista"><button type="button" data-v="pc">Computador</button><button type="button" data-v="cel">Celular</button></div>
+<fieldset><legend>Cómo quieres pagarlo</legend><div id="det-p"></div></fieldset>
+<a class="btn" id="det-b" target="_blank" rel="noopener">Comprar por WhatsApp <svg aria-hidden="true"><use href="#wa"/></svg></a><button type="button" class="btn linea" id="det-a"></button></div></div></dialog>
+<div class="carro" id="carro" hidden><div><b id="car-n"></b><span id="car-c"></span></div><button type="button" id="car-x">Vaciar</button><a class="btn" id="car-b" target="_blank" rel="noopener">Comprar <svg aria-hidden="true"><use href="#wa"/></svg></a></div>
+
 <script>
 /* ====== CAMBIA AQUÍ TUS PRECIOS, PLANES Y NÚMERO ====== */
 const WHATSAPP = '573108653650';
@@ -167,6 +197,8 @@ const MENSUALES = [
   { nombre: 'Plan de 6 meses', meses: 6, precio: 119000, incluye: INCLUYE_MENSUAL, boton: 'Empezar por 6 meses', pago: '' }
 ];
 /* ====== FIN DE LO QUE SE CAMBIA ====== */
+/* Galería: el código identifica cada diseño guardado en el repositorio privado ia-consultant-disenos */
+const DISENOS = [{"c": "HOT-01", "n": "Madera", "s": "Hoteles", "m": "Hotel Mirla Azul", "t": "Habitaciones de madera y luz cálida, a pocos minutos del centro.", "f": "#f4f1ea"}, {"c": "PAN-02", "n": "Vitrina", "s": "Panaderías", "m": "Pan y Punto", "t": "Desayunos, onces y encargos para tu oficina.", "f": "#2f57d6"}, {"c": "RES-01", "n": "Trattoria", "s": "Restaurantes", "m": "La Doña Rosso", "t": "Cocina italiana de barrio, con pasta fresca y horno de leña.", "f": "#8c1f17"}, {"c": "FER-01", "n": "Taller", "s": "Ferreterías", "m": "Ferretería Doble Rosca", "t": "Tornillos, herramienta, plomería y electricidad, con entrega en obra.", "f": "#fff6df"}, {"c": "FLO-01", "n": "Ramo", "s": "Floristerías", "m": "Flores Doña Brisa", "t": "Ramos frescos con entrega en tu ciudad.", "f": "#ffd9e0"}, {"c": "PAN-01", "n": "Hogaza", "s": "Panaderías", "m": "Panadería Trigal Alto", "t": "Masa madre, horno propio y pan caliente dos veces al día.", "f": "#fff3e2"}, {"c": "HOT-03", "n": "Noche", "s": "Hoteles", "m": "Hotel Lucero", "t": "Diez habitaciones en el centro, para llegar tarde y dormir bien.", "f": "#10162a"}, {"c": "CAF-01", "n": "Tostión", "s": "Cafés", "m": "Café Nueve Nubes", "t": "Café de origen, tostado en pequeñas tandas.", "f": "#1c0d06"}, {"c": "RES-02", "n": "Desayunadero", "s": "Restaurantes", "m": "Huevo y Arepa", "t": "Huevos, arepa y aguacate, desde las seis de la mañana.", "f": "#1f7a63"}, {"c": "FER-02", "n": "Color", "s": "Ferreterías", "m": "Pinturas El Tarro", "t": "Pinturas, brochas y asesoría para interiores y fachadas.", "f": "#ffffff"}, {"c": "HOT-02", "n": "Terraza", "s": "Hoteles", "m": "Casa Guadual", "t": "Un hotel pequeño, con desayuno y recepción a cualquier hora.", "f": "#173a2c"}, {"c": "CON-01", "n": "Sonrisa", "s": "Consultorios", "m": "Dental Siete Lunas", "t": "Odontología general, ortodoncia e implantes con cita.", "f": "#dcecfb"}];
 {
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 const cop = n => '$' + String(n).replace(/\B(?=(\d{3})+$)/g, '.');
@@ -183,6 +215,39 @@ $('#fin').onsubmit = e => { e.preventDefault(); const n = $('#neg').value.trim()
 
 const hora = () => $('#hora').textContent = 'Colombia ' + new Date().toLocaleTimeString('es-CO', { timeZone: 'America/Bogota', hour: 'numeric', minute: '2-digit' });
 hora(); setInterval(hora, 15000);
+
+/* galería, detalle y carrito */
+const S = ['Todos', 'Hoteles', 'Panaderías', 'Restaurantes', 'Ferreterías', ...new Set(DISENOS.map(d => d.s))].filter((x, i, a) => a.indexOf(x) === i);
+const PLANES = [{ n: COMPRA.nombre, p: cop(COMPRA.precio) }, ...MENSUALES.map(m => ({ n: m.nombre, p: cop(m.precio) + ' al mes' }))];
+const CAR = new Set(); try { JSON.parse(localStorage.iaCarro || '[]').forEach(c => DISENOS.some(d => d.c === c) && CAR.add(c)); } catch (e) {}
+const pedido = (ds, pl) => wa(`Hola, IA Consultant. Quiero comprar ${ds.length > 1 ? 'estos diseños' : 'este diseño'}:\n${ds.map(d => `\nCódigo: ${d.c}\nDiseño: ${d.n} (${d.s})`).join('\n')}\n\nPlan: ${pl.n}, ${pl.p}${ds.length > 1 ? ' por cada diseño' : ''}\nMi negocio se llama: `);
+let sector = 'Todos', act = null, vista = innerWidth < 1000 ? 'cel' : 'pc';
+$('#filtros').innerHTML = S.map(x => `<button type="button" aria-pressed="${x === sector}" data-s="${x}">${x}<small>${x === 'Todos' ? DISENOS.length : DISENOS.filter(d => d.s === x).length}</small></button>`).join('');
+const pintar = () => { $('#gal').innerHTML = DISENOS.filter(d => sector === 'Todos' || d.s === sector).map(d => `<article class="dis"><a href="#${d.c}" aria-label="Ver el diseño ${d.n}, ${d.c}"><img src="img/d/${d.c}.jpg" alt="Diseño ${d.n} para ${d.s.toLowerCase()}" loading="lazy" width="960" height="1200" style="background:${d.f}"></a><div class="dat"><span>${d.n}</span><span class="cod">${d.c}</span><span class="g">${d.s}</span><span>${cop(COMPRA.precio)}</span></div><div class="acc"><a class="btn" target="_blank" rel="noopener" href="${pedido([d], PLANES[0])}">Comprar${ico}</a><button type="button" data-a="${d.c}" aria-pressed="${CAR.has(d.c)}" aria-label="Agregar ${d.c} al carrito">${CAR.has(d.c) ? '✓' : '+'}</button></div></article>`).join(''); };
+const carro = () => {
+  const ds = DISENOS.filter(d => CAR.has(d.c)); $('#carro').hidden = !ds.length;
+  $('#car-n').textContent = ds.length === 1 ? '1 diseño' : ds.length + ' diseños'; $('#car-c').textContent = ds.map(d => d.c).join(', '); $('#car-b').href = pedido(ds, PLANES[0]);
+  $$('[data-a]').forEach(b => { const y = CAR.has(b.dataset.a); b.setAttribute('aria-pressed', y); b.textContent = y ? '✓' : '+'; });
+  if (act) $('#det-a').textContent = CAR.has(act.c) ? 'Quitar del carrito' : 'Agregar al carrito';
+  $('#fijo').hidden = !!ds.length; $('#fijo').style.display = ds.length ? 'none' : '';
+  try { localStorage.iaCarro = JSON.stringify([...CAR]); } catch (e) {}
+};
+const alternar = c => { CAR.has(c) ? CAR.delete(c) : CAR.add(c); carro(); };
+$('#filtros').onclick = e => { const b = e.target.closest('button'); if (!b) return; sector = b.dataset.s; $$('#filtros button').forEach(x => x.setAttribute('aria-pressed', x === b)); pintar(); };
+$('#gal').onclick = e => { const b = e.target.closest('[data-a]'); if (b) alternar(b.dataset.a); };
+$('#car-x').onclick = () => { CAR.clear(); carro(); };
+$('#det-p').innerHTML = PLANES.map((p, i) => `<label><input type="radio" name="plan" value="${i}"${i ? '' : ' checked'}>${p.n}<span>${p.p}</span></label>`).join('');
+const enlace = () => $('#det-b').href = pedido([act], PLANES[$('[name=plan]:checked').value]);
+const ver = v => { vista = v; $('#det-v').className = v === 'cel' ? 'ver movil' : 'ver'; $('#det-v').scrollTop = 0; $('#det-i').src = `img/d/${act.c}-${v}.jpg`; $('#det-i').alt = `Página completa del diseño ${act.n} en ${v === 'pc' ? 'computador' : 'celular'}`; $$('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); };
+const abrir = () => {
+  const d = DISENOS.find(x => '#' + x.c === location.hash), dl = $('#det');
+  if (!d) { if (dl.open) dl.close(); return; }
+  act = d; $('#det-c').textContent = d.c + ', ' + d.s; $('#det-n').textContent = d.n; $('#det-t').textContent = `Muestra: ${d.m}. ${d.t}`; ver(vista); enlace(); carro(); if (!dl.open) dl.showModal();
+};
+$('#det-p').onchange = enlace; $('#det-a').onclick = () => alternar(act.c); $('.vista').onclick = e => e.target.dataset.v && ver(e.target.dataset.v);
+$('#det-x').onclick = () => $('#det').close();
+$('#det').addEventListener('close', () => { if (location.hash === '#' + act.c) history.replaceState(null, '', location.pathname + location.search); });
+addEventListener('hashchange', abrir); pintar(); carro(); abrir();
 
 /* tiras: empiezan en la imagen del centro y las de los lados suben al bajar la página */
 const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches, tiras = [...$$('.tira')];
